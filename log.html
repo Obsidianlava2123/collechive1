@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Collechive – Collect and shop with collectors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Track your collection and shop collector-listed trading cards and die-cast cars on Collechive.">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="log.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#/"><img alt="" src="assets/corgi.png">COLLECHIVE</a>
+  <nav id="nav" aria-label="Main"></nav>
+</header>
+
+<main>
+  <!-- HOME -->
+  <div id="view-home">
+    <section class="hero">
+      <div class="bg" aria-hidden="true">
+        <img src="assets/logo-pokemon.png" alt=""><img src="assets/logo-riftbound.png" alt=""><img src="assets/logo-yugioh.png" alt=""><img src="assets/logo-matchbox.png" alt=""><img src="assets/logo-tomica.png" alt=""><img src="assets/logo-hotwheels.png" alt="">
+      </div>
+      <div class="copy">
+        <h1>Track your <span>collection’s worth</span></h1>
+        <p class="sub">Track your collection, discover collector-listed finds, and trade cards and die-cast cars.</p>
+        <div class="cta">
+          <button class="primary" id="ctaMain" type="button">Create free account</button>
+          <button class="ghost" id="ctaSecond" type="button">Log in</button>
+        </div>
+      </div>
+      <div class="cars">
+        <img alt="Pink Hot Wheels sedan" style="z-index:3" src="assets/car-pink.png">
+        <img alt="Black Hot Wheels Ferrari F40" style="z-index:2" src="assets/car-black-ferrari.png">
+        <img alt="Green Hot Wheels Luigi car" style="z-index:1" src="assets/car-green-luigi.png">
+      </div>
+      <div class="fan">
+        <img alt="Dragapult ex Pokémon card" style="left:14%;top:0;width:32%;transform:rotate(-6deg);z-index:1" src="assets/card-dragapult.jpg">
+        <img alt="Mewtwo ex Pokémon card" style="left:38%;top:0;width:32%;z-index:2" src="assets/card-mewtwo.jpg">
+        <img alt="Typhlosion Pokémon card" style="left:62%;top:2%;width:32%;transform:rotate(6deg);z-index:1" src="assets/card-typhlosion.jpg">
+        <img alt="Dark Magician Yu-Gi-Oh! card" style="left:0;top:40%;width:36%;transform:rotate(-5deg);z-index:3" src="assets/card-dark-magician.jpg">
+        <img alt="Shining Flare Wingman Yu-Gi-Oh! card" style="left:30%;top:38%;width:36%;transform:rotate(1deg);z-index:4" src="assets/card-wingman.jpg">
+        <img alt="Stardust Sanctuary Yu-Gi-Oh! card" style="left:60%;top:41%;width:36%;transform:rotate(6deg);z-index:5" src="assets/card-stardust.jpg">
+      </div>
+    </section>
+    <div class="band">
+      <h2>How it works</h2>
+      <div><h3>Add what you own</h3><p>Add a card or car with its condition, what you paid and what it’s worth.</p></div>
+      <div><h3>See the total value</h3><p>Your collection adds up automatically, by brand and overall.</p></div>
+      <div><h3>Watch it change</h3><p>Update values any time and follow your collection’s worth on a chart.</p></div>
+      <div><h3>List and shop</h3><p>Connect Stripe to list items for sale, or browse the marketplace and buy from collectors.</p></div>
+    </div>
+  </div>
+
+  <!-- MARKETPLACE -->
+  <div id="view-market" class="app" hidden>
+    <div class="app-head">
+    <div><h2>Marketplace</h2><p class="fine">Shop collector-listed cards and die-cast cars. Shipping is included in each seller’s price.</p></div>
+    </div>
+    <div class="toolbar">
+    <input id="marketSearch" type="search" placeholder="Search items or sellers" aria-label="Search marketplace">
+    <select id="marketCat" aria-label="Filter by brand"></select>
+    </div>
+    <div id="marketListings" class="market-grid" aria-live="polite"></div>
+  </div>
+
+  <!-- COLLECTIONS (profile) -->
+  <div id="view-profile" class="app" hidden>
+    <div class="profile">
+      <div class="pmain">
+        <span class="avatar" aria-hidden="true"></span>
+        <h1 id="pName">My collector profile</h1>
+        <p class="fine" id="pUsername"></p>
+        <p class="sub left">Keep track of what you collect and show off your favorites.</p>
+        <div class="pfoot">
+          <div class="counts"><b id="cCols">00</b><span>Collections</span><b id="cItems">00</b><span>Items</span></div>
+          <button class="btn-sm" id="editUsername" type="button">Set username</button>
+          <button class="btn-sm" id="editProfile" type="button">Edit profile</button>
+        </div>
+      </div>
+      <div class="pside" aria-hidden="true"><strong>On display.</strong><p>The things worth keeping</p></div>
+    </div>
+    <div class="shead">
+      <div><h2>My collections</h2><p id="pNote" class="fine"></p></div>
+      <a class="primary" href="#/new">New collection</a>
+    </div>
+    <div id="cols" class="cards"></div>
+    <section class="panel seller-panel">
+      <h3>Selling on Collechive</h3>
+      <p id="sellerStatus" class="fine">Connect a Stripe account to receive payouts for items you list.</p>
+      <p class="fine">Include shipping in your listing price. Paid orders include the buyer’s shipping address.</p>
+      <div class="row seller-actions">
+        <label class="inline">Seller country
+          <select id="sellerCountry" aria-label="Seller country">
+            <option value="US">United States</option><option value="CA">Canada</option>
+            <option value="GB">United Kingdom</option><option value="AU">Australia</option>
+            <option value="NZ">New Zealand</option><option value="SG">Singapore</option>
+            <option value="PH">Philippines</option><option value="JP">Japan</option>
+            <option value="DE">Germany</option><option value="FR">France</option>
+            <option value="ES">Spain</option><option value="IE">Ireland</option>
+            <option value="IT">Italy</option><option value="NL">Netherlands</option>
+          </select>
+        </label>
+        <button class="primary" id="connectStripe" type="button">Connect Stripe</button>
+      </div>
+      <h3 class="orders-heading">Your paid orders</h3>
+      <div id="sellerOrders" class="seller-orders"><p class="empty">Paid orders for your listings will appear here.</p></div>
+    </section>
+  </div>
+
+  <!-- NEW COLLECTION -->
+  <div id="view-new" class="app narrow" hidden>
+    <form id="newForm" class="sheet">
+      <a class="back" href="#/profile">&larr; My collections</a>
+      <h2>New collection</h2>
+      <label>Collection name<input name="name" required maxlength="40" placeholder="e.g. Vintage finds"></label>
+      <label>Description (optional)<textarea name="desc" rows="3" maxlength="140" placeholder="What goes in this collection?"></textarea></label>
+      <div class="field">
+        <span class="lbl">Cover photo (optional)</span>
+        <button type="button" class="drop" id="drop"></button>
+        <input type="file" id="cover" accept="image/*" hidden>
+      </div>
+      <p id="formErr" class="err" role="alert"></p>
+      <div class="row end"><a class="ghost" href="#/profile">Cancel</a><button class="primary" type="submit">Create collection</button></div>
+    </form>
+  </div>
+
+  <!-- COLLECTION DETAIL -->
+  <div id="view-detail" class="app" hidden>
+    <a class="back" href="#/profile">&larr; My collections</a>
+    <h2 id="dName"></h2>
+    <p class="fine" id="dDesc"></p>
+    <div class="shead">
+      <p class="fine" id="dCount"></p>
+      <button class="btn-sm danger" id="delCol" type="button">Delete collection</button>
+    </div>
+    <div class="toolbar">
+      <input id="q" type="search" placeholder="Search this collection" aria-label="Search this collection">
+      <select id="fCat" aria-label="Filter by brand"></select>
+      <select id="fSort" aria-label="Sort by">
+        <option value="value">Highest value</option>
+        <option value="gain">Biggest gain</option>
+        <option value="new">Newest</option>
+        <option value="name">Name A–Z</option>
+      </select>
+      <button class="primary" id="addBtn" type="button">Add item</button>
+    </div>
+    <div id="items" class="items"></div>
+  </div>
+
+  <!-- WORTH DASHBOARD -->
+  <div id="view-dash" class="app" hidden>
+    <div class="app-head">
+      <h2>Your collection’s worth</h2>
+      <label class="inline">Currency
+        <select id="currency"></select>
+      </label>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><small>Total worth</small><b id="sWorth">0</b></div>
+      <div class="stat"><small>Total paid</small><b id="sPaid">0</b></div>
+      <div class="stat"><small>Gain / loss</small><b id="sGain">0</b></div>
+      <div class="stat"><small>Items</small><b id="sCount">0</b></div>
+    </div>
+
+    <div class="grid2">
+      <section class="panel"><h3>Worth over time</h3><div id="chart"></div></section>
+      <section class="panel"><h3>By brand</h3><div id="breakdown"></div></section>
+    </div>
+
+    <div class="tools">
+      <button class="btn-sm" id="expCsv" type="button">Export CSV</button>
+      <button class="btn-sm" id="expJson" type="button">Back up (JSON)</button>
+      <button class="btn-sm" id="impBtn" type="button">Restore backup</button>
+      <input id="impFile" type="file" accept="application/json,.json" hidden>
+    </div>
+    <p class="fine">Your collections are saved to your Supabase account. Use Back up to keep a copy or move it to another device. The currency menu changes how amounts are shown; it does not convert them.</p>
+  </div>
+</main>
+
+<footer>© 2026 Collechive. Pokémon, Yu-Gi-Oh!, Riftbound, Hot Wheels, Matchbox and Tomica are trademarks of their respective owners.</footer>
+
+<!-- AUTH -->
+<dialog id="authDialog" aria-labelledby="authTitle">
+  <form id="authForm" data-mode="login">
+    <h2 id="authTitle">Log in</h2>
+    <label id="nameRow" hidden>Display name<input name="name" autocomplete="name" maxlength="40"></label>
+    <label id="usernameRow" hidden>Username<input name="username" autocomplete="username" minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]{3,24}" title="Use 3–24 letters, numbers, or underscores."></label>
+    <label id="loginIdentifierRow">Username<input name="loginIdentifier" autocomplete="username" required></label>
+    <label id="emailRow" hidden>Email<input name="email" type="email" autocomplete="email"></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+    <p id="authErr" class="err" role="alert"></p>
+    <div class="row">
+      <button class="primary" type="submit" id="authSubmit">Log in</button>
+      <button type="button" class="ghost" data-close>Cancel</button>
+    </div>
+    <p class="fine"><span id="authSwitchText">New here?</span> <button type="button" class="link" id="authSwitch">Create an account</button></p>
+    <p class="fine" id="authHelp">Use your username to log in. Older accounts can still use their email.</p>
+  </form>
+</dialog>
+
+<!-- ITEM -->
+<dialog id="itemDialog" aria-labelledby="itemTitle">
+  <form id="itemForm">
+    <h2 id="itemTitle">Add item</h2>
+    <label>Name<input name="name" required maxlength="80" placeholder="e.g. Dragapult ex 165/131"></label>
+    <div class="two">
+      <label>Brand<select name="cat" id="itemCat" required></select></label>
+      <label>Condition<select name="cond" id="itemCond"></select></label>
+    </div>
+    <div class="three">
+      <label>Quantity available<input name="qty" type="number" min="0" max="9999" step="1" value="1" required></label>
+      <label>Paid (each)<input name="paid" type="number" min="0" step="0.01" value="0"></label>
+      <label>Worth (each)<input name="value" type="number" min="0" step="0.01" value="0" required></label>
+    </div>
+    <label class="checkline"><input name="for_sale" type="checkbox"> List this item in the public marketplace</label>
+    <div class="two">
+      <label>Sale price (each)<input name="sale_price" type="number" min="0.01" step="0.01" placeholder="e.g. 25.00"></label>
+      <label>Sale currency<select name="sale_currency" id="saleCurrency"></select></label>
+    </div>
+    <label>Notes<input name="notes" maxlength="200" placeholder="Optional"></label>
+    <div class="row">
+      <button class="primary" type="submit">Save</button>
+      <button type="button" class="ghost" data-close>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="supabase-config.js" defer></script>
+<script src="log.js" defer></script>
+</body>
+</html>

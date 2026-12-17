@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: collechive
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
